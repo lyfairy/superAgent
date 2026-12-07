@@ -104,6 +104,17 @@ function formatDateTime(date) {
   return fmt.format(date).replace(/\//g, "-");
 }
 
+function formatTimeHMS(date) {
+  const fmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: TZ,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
+  return fmt.format(date);
+}
+
 function truncate(text, limit) {
   if (!text) return "";
   // 折叠换行
@@ -137,12 +148,12 @@ function renderMarkdown(data) {
   lines.push("## 总览");
   lines.push("");
   const total = tickets.total ?? items.length;
-  lines.push(`在办 Ticket 数：**${total}**`);
   const parts = [];
   for (const s of ["open", "working", "person"]) {
     if (stageMap[s]) parts.push(`${s} ${stageMap[s]}`);
   }
-  if (parts.length) lines.push(`分布：${parts.join(" / ")}`);
+  const distro = parts.length ? parts.join(" / ") : "";
+  lines.push(`在办 Ticket：${total}${distro ? `（${distro}）` : ""}`);
   lines.push("");
 
   // 进行中
@@ -153,7 +164,8 @@ function renderMarkdown(data) {
     lines.push("（无）");
   } else {
     for (const t of working) {
-      lines.push(`- **${t.id}** ${truncate(t.title, TITLE_LIMIT)}`);
+      const shortId = (t.id || "").slice(0, 8);
+      lines.push(`- ${shortId} ${truncate(t.title, TITLE_LIMIT)} — ${t.directory || ""}`);
     }
   }
   lines.push("");
@@ -166,7 +178,8 @@ function renderMarkdown(data) {
     lines.push("（无）");
   } else {
     for (const t of person) {
-      lines.push(`- **${t.id}** ${truncate(t.title, TITLE_LIMIT)}`);
+      const shortId = (t.id || "").slice(0, 8);
+      lines.push(`- ${shortId} ${truncate(t.title, TITLE_LIMIT)} — ${t.directory || ""}`);
     }
   }
   lines.push("");
@@ -179,9 +192,9 @@ function renderMarkdown(data) {
     lines.push("（无）");
   } else {
     for (const d of recent) {
-      const time = d.at ? formatDateTime(new Date(d.at)) : "";
+      const time = d.at ? formatTimeHMS(new Date(d.at)) : "";
       const preview = truncate(d.preview, PREVIEW_LIMIT);
-      lines.push(`- [${d.kind}/${d.outcome}] ${time} — ${preview}`);
+      lines.push(`- ${time} ${d.kind}/${d.outcome} · ${preview}`);
     }
   }
   lines.push("");
