@@ -9,14 +9,4 @@ Allowed GitHub account: `lyfairy`. Mention `@lyfairy` in an issue comment to ope
 
 ## 演示
 
-运行演示脚本：
-
-```bash
-bash scripts/demo.sh
-```
-
-脚本输出：
-
-```text
-Superagent demo OK
-```
+mock 群消息的演示步骤见 [docs/DEMO.md](docs/DEMO.md)。
