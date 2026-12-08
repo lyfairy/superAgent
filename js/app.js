@@ -14,6 +14,7 @@
     sortDir: "desc",
     currentPage: 1,
     pageSize: 50,
+    theme: "dark", // "dark" | "light"
   };
 
   // ---- DOM References ----
@@ -34,6 +35,7 @@
     elements.emptyState = document.getElementById("empty-state");
     elements.sortSelect = document.getElementById("sort-select");
     elements.resultCount = document.getElementById("result-count");
+    elements.themeToggle = document.getElementById("theme-toggle");
   }
 
   // ---- Filtering & Sorting ----
@@ -292,6 +294,34 @@
     elements.sortSelect.value = `${state.sortBy}:${state.sortDir}`;
   }
 
+  // ---- Theme Toggle ----
+  function initTheme() {
+    const savedTheme = localStorage.getItem("leaderboard-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      state.theme = savedTheme;
+    }
+    applyTheme();
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const icon = elements.themeToggle.querySelector(".icon");
+    const label = elements.themeToggle.querySelector(".label");
+    if (state.theme === "light") {
+      icon.textContent = "☀️";
+      label.textContent = "白天";
+    } else {
+      icon.textContent = "🌙";
+      label.textContent = "夜间";
+    }
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("leaderboard-theme", state.theme);
+    applyTheme();
+  }
+
   // ---- Init ----
   function init() {
     initElements();
@@ -319,6 +349,12 @@
     document.querySelectorAll(".sortable-header").forEach((th) => {
       th.addEventListener("click", () => onHeaderClick(th.dataset.column));
     });
+
+    // Theme toggle
+    elements.themeToggle.addEventListener("click", toggleTheme);
+
+    // Initialize theme
+    initTheme();
 
     // Initial render
     renderStats();

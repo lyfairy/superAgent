@@ -30,6 +30,31 @@
   --transition: 0.2s ease;
 }
 
+/* Light theme */
+[data-theme="light"] {
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-hover: #f0f2f5;
+  --bg-input: #ffffff;
+  --border-color: #e1e4e8;
+  --border-light: #f0f2f5;
+  --text-primary: #1f2328;
+  --text-secondary: #656d76;
+  --text-muted: #8b949e;
+  --accent: #4f46e5;
+  --accent-hover: #6366f1;
+  --accent-dim: rgba(79, 70, 229, 0.1);
+  --gold: #d97706;
+  --silver: #6b7280;
+  --bronze: #b45309;
+  --green: #059669;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --orange: #ea580c;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -111,6 +136,30 @@ body {
   border-radius: 50%;
   background: var(--green);
   animation: pulse 2s infinite;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.theme-toggle .icon {
+  font-size: 1rem;
 }
 
 @keyframes pulse {
