@@ -456,10 +456,10 @@ body {
 }
 
 .score-bar-track {
-  width: 60px;
-  height: 4px;
+  width: 80px;
+  height: 6px;
   background: var(--border-color);
-  border-radius: 2px;
+  border-radius: 3px;
   overflow: hidden;
 }
 

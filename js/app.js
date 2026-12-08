@@ -137,12 +137,33 @@
     elements.emptyState.style.display = "none";
     elements.resultCount.textContent = `${models.length} 个模型`;
 
+    // Calculate min/max for each score type to scale bars proportionally
+    const scoreRanges = {
+      overallScore: { min: Infinity, max: -Infinity },
+      reasoningScore: { min: Infinity, max: -Infinity },
+      codingScore: { min: Infinity, max: -Infinity },
+      mathScore: { min: Infinity, max: -Infinity },
+    };
+
+    models.forEach((model) => {
+      Object.keys(scoreRanges).forEach((key) => {
+        scoreRanges[key].min = Math.min(scoreRanges[key].min, model[key]);
+        scoreRanges[key].max = Math.max(scoreRanges[key].max, model[key]);
+      });
+    });
+
+    // Helper to calculate bar width based on actual data range
+    function getBarWidth(score, range) {
+      if (range.max === range.min) return 100;
+      return Math.max(5, ((score - range.min) / (range.max - range.min)) * 100);
+    }
+
     const html = models
       .map((model, index) => {
         const rank = index + 1;
         const scoreClass = getScoreClass(model.overallScore);
         const barColor = getScoreBarColor(model.overallScore);
-        const barWidth = Math.max(0, Math.min(100, (model.overallScore / 100) * 100));
+        const barWidth = getBarWidth(model.overallScore, scoreRanges.overallScore);
 
         const priceDisplay =
           model.inputPrice === 0 && model.outputPrice === 0
@@ -158,6 +179,11 @@
         if (model.access === "domestic") {
           badges.push('<span class="model-badge badge-domestic">国内</span>');
         }
+
+        // Generate score bars for all score columns
+        const reasoningBarWidth = getBarWidth(model.reasoningScore, scoreRanges.reasoningScore);
+        const codingBarWidth = getBarWidth(model.codingScore, scoreRanges.codingScore);
+        const mathBarWidth = getBarWidth(model.mathScore, scoreRanges.mathScore);
 
         return `
           <tr style="animation-delay: ${index * 0.02}s">
@@ -186,14 +212,29 @@
                 </div>
               </div>
             </td>
-            <td class="score-cell ${getScoreClass(model.reasoningScore)}">
-              ${model.reasoningScore.toFixed(1)}
+            <td class="score-cell">
+              <div class="score-bar">
+                <span class="${getScoreClass(model.reasoningScore)}">${model.reasoningScore.toFixed(1)}</span>
+                <div class="score-bar-track">
+                  <div class="score-bar-fill" style="width: ${reasoningBarWidth}%; background: ${getScoreBarColor(model.reasoningScore)}"></div>
+                </div>
+              </div>
             </td>
-            <td class="score-cell ${getScoreClass(model.codingScore)}">
-              ${model.codingScore.toFixed(1)}
+            <td class="score-cell">
+              <div class="score-bar">
+                <span class="${getScoreClass(model.codingScore)}">${model.codingScore.toFixed(1)}</span>
+                <div class="score-bar-track">
+                  <div class="score-bar-fill" style="width: ${codingBarWidth}%; background: ${getScoreBarColor(model.codingScore)}"></div>
+                </div>
+              </div>
             </td>
-            <td class="score-cell ${getScoreClass(model.mathScore)}">
-              ${model.mathScore.toFixed(1)}
+            <td class="score-cell">
+              <div class="score-bar">
+                <span class="${getScoreClass(model.mathScore)}">${model.mathScore.toFixed(1)}</span>
+                <div class="score-bar-track">
+                  <div class="score-bar-fill" style="width: ${mathBarWidth}%; background: ${getScoreBarColor(model.mathScore)}"></div>
+                </div>
+              </div>
             </td>
             <td class="price-cell">${priceDisplay}</td>
             <td class="context-cell">${formatNumber(model.contextWindow)}</td>
