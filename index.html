@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大模型排行榜 - LLM Leaderboard</title>
+  <meta name="description" content="大语言模型综合排行榜，包含评分、价格、上下文窗口等信息">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>🏆 大模型排行榜</h1>
+        <span class="badge">LEADERBOARD</span>
+      </div>
+      <div class="header-meta">
+        <div class="update-time">
+          <span class="dot"></span>
+          <span>数据更新于 2026-12-08</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-label">收录模型</span>
+        <span class="stat-value accent" id="stats-total">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">国内可用</span>
+        <span class="stat-value" id="stats-domestic">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">海外可用</span>
+        <span class="stat-value" id="stats-international">-</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">开源模型</span>
+        <span class="stat-value" id="stats-open-source">-</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="搜索模型名称或提供商...">
+      </div>
+
+      <div class="filter-group">
+        <button class="filter-btn active" id="filter-all">全部</button>
+        <button class="filter-btn" id="filter-domestic">🇨🇳 国内</button>
+        <button class="filter-btn" id="filter-international">🌍 海外</button>
+      </div>
+
+      <div class="filter-group">
+        <button class="filter-btn" id="filter-open">🔓 开源</button>
+        <button class="filter-btn" id="filter-closed">🔒 闭源</button>
+      </div>
+
+      <select class="sort-select" id="sort-select">
+        <option value="overallScore:desc">综合评分 ↓</option>
+        <option value="overallScore:asc">综合评分 ↑</option>
+        <option value="reasoningScore:desc">推理能力 ↓</option>
+        <option value="codingScore:desc">编码能力 ↓</option>
+        <option value="mathScore:desc">数学能力 ↓</option>
+        <option value="inputPrice:asc">输入价格 ↑</option>
+        <option value="outputPrice:asc">输出价格 ↑</option>
+        <option value="contextWindow:desc">上下文窗口 ↓</option>
+        <option value="releasedAt:desc">最新发布 ↓</option>
+      </select>
+    </div>
+
+    <!-- Result Count -->
+    <div style="margin-bottom: 12px; font-size: 0.8rem; color: var(--text-secondary);">
+      <span id="result-count">25 个模型</span>
+    </div>
+
+    <!-- Leaderboard Table -->
+    <div class="table-wrapper">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th style="width: 50px; text-align: center;">排名</th>
+            <th class="sortable-header" data-column="name">
+              模型 <span class="sort-arrow"></span>
+            </th>
+            <th class="sortable-header sorted" data-column="overallScore">
+              综合 <span class="sort-arrow">▼</span>
+            </th>
+            <th class="sortable-header" data-column="reasoningScore">
+              推理 <span class="sort-arrow"></span>
+            </th>
+            <th class="sortable-header" data-column="codingScore">
+              编码 <span class="sort-arrow"></span>
+            </th>
+            <th class="sortable-header" data-column="mathScore">
+              数学 <span class="sort-arrow"></span>
+            </th>
+            <th class="sortable-header" data-column="inputPrice">
+              价格 (输入/输出) <span class="sort-arrow"></span>
+            </th>
+            <th class="sortable-header" data-column="contextWindow">
+              上下文 <span class="sort-arrow"></span>
+            </th>
+            <th class="sortable-header" data-column="releasedAt">
+              发布日期 <span class="sort-arrow"></span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Dynamic content -->
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" style="display: none;">
+        <div class="empty-icon">🔍</div>
+        <p>没有找到匹配的模型</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>
+      数据仅供参考，评分基于公开基准测试 · 灵感来自
+      <a href="https://aihot.news/leaderboard" target="_blank" rel="noopener">aihot.news/leaderboard</a>
+    </p>
+    <p style="margin-top: 8px;">
+      价格单位：每百万 Token · 数据可能存在延迟，以官方为准
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
